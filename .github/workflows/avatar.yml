@@ -1,0 +1,43 @@
+name: Sync profile card
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - generate.py
+      - profile.toml
+      - .github/workflows/avatar.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-avatar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ImageMagick if needed
+        run: |
+          if ! command -v magick && ! command -v convert; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+      - name: Render profile cards
+        env:
+          LUNAR_BIRTHDAY: ${{ secrets.LUNAR_BIRTHDAY }}
+        run: python3 generate.py
+      - name: Publish changed cards
+        run: |
+          git add -- README.md README.zh-CN.md assets/en assets/zh
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh profile cards"
+          git push

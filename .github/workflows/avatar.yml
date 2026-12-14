@@ -26,8 +26,12 @@ jobs:
       - name: Install ImageMagick if needed
         run: |
           if ! command -v magick && ! command -v convert; then
-            sudo apt-get update
-            sudo apt-get install -y imagemagick
+            ubuntu_sources=(
+              -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
+              -o Dir::Etc::sourceparts=-
+            )
+            sudo apt-get "${ubuntu_sources[@]}" update
+            sudo apt-get "${ubuntu_sources[@]}" install -y imagemagick
           fi
       - name: Render profile cards
         env:

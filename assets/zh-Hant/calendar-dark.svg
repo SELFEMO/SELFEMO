@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="258" viewBox="0 0 1080 258" font-family="monospace" xml:space="preserve">
-<title>過去一年共 75 次貢獻</title>
+<title>過去一年共 76 次貢獻</title>
 <style>text,tspan {white-space:pre}
 @media (prefers-reduced-motion:no-preference) {
 .satellite {animation:orbit 10s linear infinite}
@@ -21,7 +21,7 @@
 @keyframes twinkle {50% {opacity:.3}}
 </style>
 <rect width="1080" height="258" rx="16" fill="#0d1524"/>
-<text x="26" y="36" fill="#e4ecff" font-size="18" text-anchor="start">過去一年共 75 次貢獻</text>
+<text x="26" y="36" fill="#e4ecff" font-size="18" text-anchor="start">過去一年共 76 次貢獻</text>
 <text x="1054" y="36" fill="#64e2c0" font-size="16" text-anchor="end">活躍 22 天</text>
 <rect x="74.0" y="81" width="15" height="15" rx="3" fill="#1b2a41"/>
 <rect x="74.0" y="99" width="15" height="15" rx="3" fill="#1b2a41"/>
@@ -400,7 +400,7 @@
 <rect x="1017.02" y="171" width="15" height="15" rx="3" fill="#1b2a41"/>
 <rect x="1017.02" y="189" width="15" height="15" rx="3" fill="#ffd399"/>
 <rect x="1035.51" y="81" width="15" height="15" rx="3" fill="#1b2a41"/>
-<rect x="1035.51" y="99" width="15" height="15" rx="3" fill="#364e70"/>
+<rect x="1035.51" y="99" width="15" height="15" rx="3" fill="#338291"/>
 <text x="26" y="111" fill="#e4ecff" font-size="14" text-anchor="start">週一</text>
 <text x="26" y="147" fill="#e4ecff" font-size="14" text-anchor="start">週三</text>
 <text x="26" y="183" fill="#e4ecff" font-size="14" text-anchor="start">週五</text>

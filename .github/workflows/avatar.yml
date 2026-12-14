@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Install ImageMagick if needed
         run: |
           if ! command -v magick && ! command -v convert; then
@@ -31,6 +31,7 @@ jobs:
           fi
       - name: Render profile cards
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           LUNAR_BIRTHDAY: ${{ secrets.LUNAR_BIRTHDAY }}
         run: python3 generate.py
       - name: Publish changed cards

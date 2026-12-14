@@ -21,6 +21,8 @@ def get(path):
     for delay in (0, 3, 6, 12, 20):
         sleep(delay)
         req = Request("https://api.github.com/" + path, headers={"User-Agent":"github-profile-card"})
+        if token := os.getenv("GITHUB_TOKEN"):
+            req.add_unredirected_header("Authorization", f"Bearer {token}")
         with urlopen(req, timeout=30) as r:
             if r.status == 204:
                 return []

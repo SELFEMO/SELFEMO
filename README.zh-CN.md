@@ -1,4 +1,4 @@
-[English](https://github.com/SELFEMO) · **简体中文**
+[English](https://github.com/SELFEMO) · **简体中文** · [繁體中文](https://github.com/SELFEMO/SELFEMO/blob/main/README.zh-Hant.md)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh/profile-dark.svg"><img width="100%" src="./assets/zh/profile-light.svg" alt="SELFEMO · Orbit"></picture>
 

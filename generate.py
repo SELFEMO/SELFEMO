@@ -9,7 +9,7 @@ from time import sleep
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 
-import os, re, tomllib, sys, unicodedata, calendar
+import os, re, tomllib, sys, unicodedata
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 root = Path(__file__).resolve().parent
@@ -102,11 +102,11 @@ def snapshot():
     return data
 
 
-def uptime(mode, created, zh):
+def uptime(mode, created, ui):
     if not mode:
         return ""
     if mode == "private" or (mode == "age" and not os.getenv("LUNAR_BIRTHDAY")):
-        return "暂时保密" if zh else "Temporarily confidential"
+        return ui["private"]
     now = datetime.now(ZoneInfo("Asia/Shanghai")).date()
     if mode == "github":
         born = date.fromisoformat(created)
@@ -129,9 +129,7 @@ def uptime(mode, created, zh):
     else:
         raise ValueError("Expected private, age, github or empty")
     years = now.year-born.year-((now.month,now.day)<(born.month,born.day))
-    if zh:
-        return f"GitHub 账号 {years} 年" if mode=="github" else f"{years} 岁"
-    return f"{years} year{'s' if years != 1 else ''}" + (" on GitHub" if mode=="github" else "")
+    return ui[mode].format(years, suffix="" if years == 1 else "s")
 
 
 themes = {
@@ -142,18 +140,53 @@ def width(s):
     return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in str(s))
 
 
-labels_zh = {
-    "OS":"操作系统", "Uptime":"运行时间", "Host":"所在地区", "Kernel":"专业方向", "IDE":"开发工具",
-    "Frameworks":"技术框架",
-    "Languages.Programming":"编程语言", "Languages.Computer":"计算机语言", "Languages.Real":"自然语言",
-    "Focus.AI":"AI 研究方向", "Hobbies.Software":"软件爱好", "Hobbies.Hardware":"硬件爱好",
-    "Hobbies.Other":"兴趣爱好", "Email":"邮箱", "Website":"个人网站", "Social":"社交平台",
-    "PROJECTS":"开源项目", "GITEE":"Gitee", "EMAIL":"电子邮件", "WEBSITE":"个人网站", "ACTIVITY":"贡献动态"
+pages = {
+    "en": ("English", "README.md"),
+    "zh": ("简体中文", "README.zh-CN.md"),
+    "zh-Hant": ("繁體中文", "README.zh-Hant.md"),
+}
+
+translations = {
+    "OS": ("OS", "操作系统", "作業系統"),
+    "Uptime": ("Uptime", "运行时间", "運行時間"),
+    "Host": ("Host", "所在地区", "所在地區"),
+    "Kernel": ("Kernel", "专业方向", "專業方向"),
+    "IDE": ("IDE", "开发工具", "開發工具"),
+    "Frameworks": ("Frameworks", "技术框架", "技術框架"),
+    "Languages.Programming": ("Languages.Programming", "编程语言", "程式設計語言"),
+    "Languages.Computer": ("Languages.Computer", "计算机语言", "電腦語言"),
+    "Languages.Real": ("Languages.Real", "自然语言", "自然語言"),
+    "Focus.AI": ("Focus.AI", "AI 研究方向", "AI 研究方向"),
+    "Hobbies.Software": ("Hobbies.Software", "软件爱好", "軟件愛好"),
+    "Hobbies.Hardware": ("Hobbies.Hardware", "硬件爱好", "硬件愛好"),
+    "Hobbies.Other": ("Hobbies.Other", "兴趣爱好", "興趣愛好"),
+    "Email": ("Email", "邮箱", "電郵"),
+    "Website": ("Website", "个人网站", "個人網站"),
+    "Social": ("Social", "社交平台", "社交平台"),
+    "PROJECTS": ("PROJECTS", "开源项目", "開源項目"),
+    "GITEE": ("GITEE", "Gitee", "Gitee"),
+    "EMAIL": ("EMAIL", "电子邮件", "電子郵件"),
+    "WEBSITE": ("WEBSITE", "个人网站", "個人網站"),
+    "ACTIVITY": ("ACTIVITY", "贡献动态", "貢獻動態"),
+    "private": ("Temporarily confidential", "暂时保密", "暫時保密"),
+    "age": ("{} year{suffix}", "{} 岁", "{} 歲"),
+    "github": ("{} year{suffix} on GitHub", "GitHub 账号 {} 年", "GitHub 帳戶 {} 年"),
+    "stats": ("GitHub Stats", "GitHub 统计", "GitHub 統計"),
+    "Repos": ("Repos", "公开仓库", "公開倉庫"),
+    "Stars": ("Stars", "获星数", "獲星數"),
+    "Commits": ("Commits", "提交次数", "提交次數"),
+    "Followers": ("Followers", "关注者", "關注者"),
+    "Net Lines": ("Net Lines", "净增行数", "淨增行數"),
+    "summary": ("{} contributions in the last year", "过去一年共 {} 次贡献", "過去一年共 {} 次貢獻"),
+    "active": ("{} active days", "活跃 {} 天", "活躍 {} 天"),
+    "month": ("{0:%b}", "{0.month}月", "{0.month}月"),
+    "weekdays": (("Mon","Wed","Fri"), ("周一","周三","周五"), ("週一","週三","週五")),
+    "Less": ("Less", "少", "少"),
+    "More": ("More", "多", "多"),
 }
 
 
-def render(mode, data, links, profile, lang, summary):
-    zh = lang == "zh"
+def render(mode, data, links, profile, lang, summary, ui):
     bg,ink,gold,blue,dim,teal,red,*levels = ["#"+c for c in themes[mode].split()]
     def text(x,y,label,color=ink,size=17,anchor="start"):
         out.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" text-anchor="{anchor}">{escape(str(label))}</text>')
@@ -211,27 +244,27 @@ def render(mode, data, links, profile, lang, summary):
         rows = 0
         for k,v in profile[group].items():
             if k=="Uptime":
-                v = uptime(v,data["created"],zh)
+                v = uptime(v,data["created"],ui)
             elif v == "private":
-                v = "暂时保密" if zh else "Temporarily confidential"
+                v = ui["private"]
             if not v:
                 continue
             if group=="Contact":
                 v = v.removeprefix("https://").rstrip("/")
             label = k if group in ("system","Contact") else group+"."+k
-            field(y,labels_zh.get(label,label) if zh else label,v)
+            field(y,ui.get(label,label),v)
             y += 23
             rows += 1
         if rows:
             y += 13
     y=max(438,y+6)
-    section(y,"GitHub 统计" if zh else "GitHub Stats")
+    section(y,ui["stats"])
     repos,stars,_,commits,a,d = data["metrics"]
-    field(y+27,"公开仓库" if zh else "Repos",repos,end=713)
-    field(y+27,"获星数" if zh else "Stars",stars,763)
-    field(y+51,"提交次数" if zh else "Commits",f"{commits:,}",end=713)
-    field(y+51,"关注者" if zh else "Followers",data["followers"],763)
-    field(y+75,"净增行数" if zh else "Net Lines",f"{a-d:,}",end=713)
+    field(y+27,ui["Repos"],repos,end=713)
+    field(y+27,ui["Stars"],stars,763)
+    field(y+51,ui["Commits"],f"{commits:,}",end=713)
+    field(y+51,ui["Followers"],data["followers"],763)
+    field(y+75,ui["Net Lines"],f"{a-d:,}",end=713)
     text(763,y+75,f"+{a:,}",teal)
     text(1054,y+75,f"-{d:,}",red,17,"end")
     text(448,y+116,">",gold,21)
@@ -271,35 +304,34 @@ def render(mode, data, links, profile, lang, summary):
         c = [teal,blue,gold][i]
         box(16,60,328,3,c)
         out.append(f'<path d="{icons[label]}" transform="translate(105 18)" stroke="{c}" fill="none" stroke-linejoin="round" stroke-width="2.3"/>')
-        if zh:
-            label = labels_zh[label]
+        label = ui[label]
         text(148,38,label,ink,18)
         save(f"link{i}",360,66,label)
 
     days = sorted((date.fromisoformat(k),v) for k,v in data["days"].items())
     text(26,36,summary,ink,18)
     active = sum(v>0 for _,v in days)
-    text(1054,36,f"活跃 {active} 天" if zh else f"{active} active days",teal,16,"end")
+    text(1054,36,ui["active"].format(active),teal,16,"end")
     first = days[0][0].toordinal()-(days[0][0].weekday()+1)%7
     step = 980/(((days[-1][0].toordinal()-first)//7)+1)
     for dt,v in days:
         col,row = divmod(dt.toordinal()-first,7)
         x = round(74+step*col,2)
         if dt.day==1 and x<1020:
-            text(x,69,f"{dt.month}月" if zh else calendar.month_abbr[dt.month],blue,14)
+            text(x,69,ui["month"].format(dt),blue,14)
         box(x,81+row*18,15,15,levels[v],3)
-    for i,label in enumerate(("周一","周三","周五") if zh else ("Mon","Wed","Fri")):
+    for i,label in enumerate(ui["weekdays"]):
         text(26,111+i*36,label,ink,14)
     text(26,237,"ORBIT  /  "+str(days[-1][0]),blue,14)
-    text(857,237,"少" if zh else "Less",ink,14)
+    text(857,237,ui["Less"],ink,14)
     for i,c in enumerate(levels):
         box(901+19*i,224,15,15,c,3)
-    text(1003,237,"多" if zh else "More",ink,14)
+    text(1003,237,ui["More"],ink,14)
     out.append(f'<circle class="pulse" cx="242" cy="232" r="4" fill="{teal}"/>')
     save("calendar",1080,258,summary)
 
 
-def generate(lang, data):
+def generate(lang, data, ui):
     profile = {group:{k:v[lang] if isinstance(v,dict) else v for k,v in fields.items()}
                for group,fields in cfg.items()}
     def picture(name,label,w=100):
@@ -318,28 +350,28 @@ def generate(lang, data):
         links.append(("WEBSITE",contact["Website"]))
     else:
         links.append(("ACTIVITY",gh+"?tab=overview#js-contribution-activity"))
-    if lang == "zh":
-        filename = "README.zh-CN.md"
-        md = f"[English]({gh}) · **简体中文**"
-        summary = f"过去一年共 {data['total']} 次贡献"
-    else:
-        filename = "README.md"
-        md = f"**English** · [简体中文]({gh}/{user}/blob/main/README.zh-CN.md)"
-        summary = data["total"]+" contributions in the last year"
+    filename = pages[lang][1]
+    navigation = []
+    for code,(name,page) in pages.items():
+        url = gh if code == "en" else f"{gh}/{user}/blob/main/{page}"
+        navigation.append(f"**{name}**" if code == lang else f"[{name}]({url})")
+    md = " · ".join(navigation)
+    summary = ui["summary"].format(data["total"])
     md += "\n\n"+picture("profile",user+" · Orbit")+"\n\n"
     for i,(label,url) in enumerate(links):
         if not url.startswith(("https://","mailto:")):
             raise ValueError("Only HTTPS or mailto links allowed")
-        alt = labels_zh[label] if lang == "zh" else label
+        alt = ui[label]
         md += f'<a href="{escape(url)}">{picture("link"+str(i),alt,round(99.9/len(links),1))}</a>'
     md += "\n\n"+picture("calendar",summary)+"\n"
     (root/"assets"/lang).mkdir(parents=True,exist_ok=True)
     for mode in themes:
-        render(mode,data,links,profile,lang,summary)
+        render(mode,data,links,profile,lang,summary,ui)
     (root/filename).write_text(md,encoding="utf8",newline="\n")
 
 
 if __name__ == "__main__":
     data = snapshot()
-    for lang in ("en","zh"):
-        generate(lang,data)
+    for index,lang in enumerate(pages):
+        ui = {key:values[index] for key,values in translations.items()}
+        generate(lang,data,ui)

@@ -2,11 +2,11 @@
 
 只编辑 [profile.toml](profile.toml) 即可改资料。请保留分组和键名，使用英文双引号，留空的行自动隐藏。所有配置、生成文件和 Git 历史都公开。Host 当前用作地区。按钮优先显示项目、Gitee、公开邮箱。没有邮箱时，第三个按钮依次选择网站、GitHub 活动。一个邮箱只要写进配置就会公开。
 
-## 中英文切换
+## 语言切换
 
-主页默认显示英文。点击“简体中文”打开 `README.zh-CN.md`，点击 English 返回 GitHub 个人主页。两种语言都按系统主题选择深色或浅色 SVG。
+主页默认显示英文。点击“简体中文”打开 `README.zh-CN.md`，点击“繁體中文”打开 `README.zh-Hant.md`，点击 English 返回 GitHub 个人主页。三种语言都按系统主题选择深色或浅色 SVG。
 
-普通字符串由两种语言共用。需要翻译的展示字段在同一行写明两种语言，例如 `Real = { en = "Chinese, Cantonese, English", zh = "中文、粤语、英语" }`。语言键为 `en` 和 `zh`，两项都需填写，可用空字符串单独隐藏某种语言的行。联系方式填 `"private"` 时显示对应语言的保密提示，不生成该联系方式的链接。账号、网址和 Uptime 模式通常共用。
+普通字符串由三种语言共用。需要翻译的展示字段在同一行写明三种语言，例如 `Real = { en = "Chinese, Cantonese, English", zh = "中文、粤语、英语", zh-Hant = "中文、粵語、英語" }`。语言键为 `en`、`zh` 和 `zh-Hant`，三项都需填写，可用空字符串单独隐藏某种语言的行。联系方式填 `"private"` 时显示对应语言的保密提示，不生成该联系方式的链接。账号、网址和 Uptime 模式通常共用。
 
 ## 部署
 
@@ -18,7 +18,7 @@
 
 ## 本地渲染
 
-使用 Python 3.11+、ImageMagick。仅 age 模式另需含完整 ICU 的 Node.js 18+。在项目目录运行 python3 generate.py。成功后可用 python3 generate.py --offline 复用本地缓存调整排版。每次生成共用一份数据，输出 README.md、README.zh-CN.md 及 assets/en、assets/zh 下的 SVG，勿直接修改。
+使用 Python 3.11+、ImageMagick。仅 age 模式另需含完整 ICU 的 Node.js 18+。在项目目录运行 python3 generate.py。成功后可用 python3 generate.py --offline 复用本地缓存调整排版。每次生成共用一份数据，输出 README.md、README.zh-CN.md、README.zh-Hant.md 及 assets/en、assets/zh、assets/zh-Hant 下的 SVG，勿直接修改。
 
 GitHub 头像、公开统计和过去一年日历来自 GitHub。贡献等级使用 GitHub 公开日历，日历与提交统计口径不同。Repos 与 Stars 包含公开仓库，Commits 和增删行使用本人在自有公开非 fork 项目默认分支上的贡献，排除同名主页仓库。Net Lines 为新增减删除。若 GitHub 限流、暂未算完贡献或改变日历结构，工作流可能失败，已发布的卡片会保留。
 

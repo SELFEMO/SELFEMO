@@ -1,5 +1,5 @@
 # UTF-8 纯文本。文件会公开，别在这里写生日或私人邮箱。
-# 普通文本两种语言共用，翻译使用 { en = "...", zh = "..." }，空字符串隐藏该行。
+# 普通文本三种语言共用，翻译使用 { en = "...", zh = "...", zh-Hant = "..." }，空字符串隐藏该行。
 [account]
 github = "SELFEMO"
 prompt = "selfemo@orbit"
@@ -8,15 +8,15 @@ prompt = "selfemo@orbit"
 OS = "Windows, macOS, Linux"
 # private 保密，age 显示周岁，github 显示账号年限，空字符串隐藏
 Uptime = "private"
-Host = { en = "Macau S.A.R., China", zh = "中国澳门特别行政区" }
-Kernel = { en = "Artificial Intelligence, Data Science", zh = "人工智能、数据科学" }
+Host = { en = "Macau S.A.R., China", zh = "中国澳门特别行政区", zh-Hant = "中國澳門特別行政區" }
+Kernel = { en = "Artificial Intelligence, Data Science", zh = "人工智能、数据科学", zh-Hant = "人工智能、數據科學" }
 IDE = "PyCharm, VS Code, Codex, Antigravity, DeepSeek Harness"
 Frameworks = "PyTorch, vLLM, ms-swift, TensorFlow, JAX"
 
 [Languages]
 Programming = "Python, C"
 Computer = "LaTeX, SQL, HTML, JSON, YAML"
-Real = { en = "Chinese, Cantonese, English", zh = "中文、粤语、英语" }
+Real = { en = "Chinese, Cantonese, English", zh = "中文、粤语、英语", zh-Hant = "中文、粵語、英語" }
 
 [Focus]
 AI = "CV, LLM, MLLM"
@@ -24,7 +24,7 @@ AI = "CV, LLM, MLLM"
 [Hobbies]
 Software = ""
 Hardware = ""
-Other = { en = "Badminton, music, digital technology", zh = "羽毛球、音乐、数码" }
+Other = { en = "Badminton, music, digital technology", zh = "羽毛球、音乐、数码", zh-Hant = "羽毛球、音樂、數碼" }
 
 [Contact]
 # 只有主动填写公开邮箱才会生成 mailto 按钮。保密时使用贡献日历按钮。

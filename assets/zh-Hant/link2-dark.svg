@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="66" viewBox="0 0 360 66" font-family="monospace" xml:space="preserve">
+<title>貢獻動態</title>
+<style>text,tspan {white-space:pre}
+@media (prefers-reduced-motion:no-preference) {
+.satellite {animation:orbit 10s linear infinite}
+.cursor {animation:blink 1.2s step-end infinite}
+.pulse {animation:twinkle 4s ease-in-out infinite}
+}
+
+@keyframes orbit {
+0%,100% {transform:translate(0px,0px)}
+12.5% {transform:translate(-5px,7px)}
+25% {transform:translate(-22px,15px)}
+37.5% {transform:translate(-40px,19px)}
+50% {transform:translate(-48px,18px)}
+62.5% {transform:translate(-43px,11px)}
+75% {transform:translate(-26px,3px)}
+87.5% {transform:translate(-8px,-1px)}
+}
+@keyframes blink {50% {opacity:0}}
+@keyframes twinkle {50% {opacity:.3}}
+</style>
+<rect width="360" height="66" rx="16" fill="#0d1524"/>
+<rect x="16" y="60" width="328" height="3" rx="0" fill="#f8be83"/>
+<path d="M1 14h5l4-10 5 19 4-12 3 3h4" transform="translate(105 18)" stroke="#f8be83" fill="none" stroke-linejoin="round" stroke-width="2.3"/>
+<text x="148" y="38" fill="#e4ecff" font-size="18" text-anchor="start">貢獻動態</text></svg>

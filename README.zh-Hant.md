@@ -4,4 +4,4 @@
 
 <a href="https://github.com/SELFEMO?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh-Hant/link0-dark.svg"><img width="33.3%" src="./assets/zh-Hant/link0-light.svg" alt="開源項目"></picture></a><a href="https://gitee.com/SELFEMO/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh-Hant/link1-dark.svg"><img width="33.3%" src="./assets/zh-Hant/link1-light.svg" alt="Gitee"></picture></a><a href="https://github.com/SELFEMO?tab=overview#js-contribution-activity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh-Hant/link2-dark.svg"><img width="33.3%" src="./assets/zh-Hant/link2-light.svg" alt="貢獻動態"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh-Hant/calendar-dark.svg"><img width="100%" src="./assets/zh-Hant/calendar-light.svg" alt="過去一年共 78 次貢獻"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/zh-Hant/calendar-dark.svg"><img width="100%" src="./assets/zh-Hant/calendar-light.svg" alt="過去一年共 85 次貢獻"></picture>

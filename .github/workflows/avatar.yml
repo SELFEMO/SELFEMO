@@ -1,48 +1,84 @@
+# 在 Actions 中标识个人卡片同步任务 / Identify the profile sync workflow in Actions
 name: Sync profile card
+# 定义自动和手动刷新条件 / Define automatic and manual refresh triggers
 on:
+  # 每六小时的第 17 分钟刷新 / Refresh every six hours at minute 17
   schedule:
     - cron: '17 */6 * * *'
+  # 允许手动发起刷新 / Allow manual refreshes
   workflow_dispatch:
+  # 推送生成器、配置或工作流变更时刷新 / Refresh on generator, configuration, or workflow changes
   push:
+    # 避免仅更新生成文件时重复触发 / Skip pushes that only update generated files
     paths:
       - generate.py
       - profile.toml
       - .github/workflows/avatar.yml
+      - selfemo/**
 
+# 限定工作流令牌的权限 / Limit workflow token permissions
 permissions:
+  # 允许机器人提交并推送生成文件 / Allow the bot to commit and push generated files
   contents: write
 
+# 避免多个刷新任务同时推送 / Prevent simultaneous pushes from refresh runs
 concurrency:
+  # 所有触发方式共用同一并发组 / Share one concurrency group across triggers
   group: profile-avatar
+  # 保留正在执行的刷新任务 / Let the active refresh finish
   cancel-in-progress: false
 
+# 定义个人主页更新任务 / Define the profile update job
 jobs:
+  # 在同一工作区生成并发布文件 / Render and publish files in one workspace
   refresh:
+    # 仅在默认分支上执行 / Run only on the default branch
     if: github.ref_name == github.event.repository.default_branch
+    # 使用固定版本的 Ubuntu 环境 / Use a fixed Ubuntu release
     runs-on: ubuntu-24.04
+    # 将任务时长限制为十分钟 / Limit the job to ten minutes
     timeout-minutes: 10
+    # 按顺序准备环境、渲染并发布 / Prepare, render, and publish in sequence
     steps:
+      # 检出仓库源码和现有产物 / Check out source files and existing outputs
       - uses: actions/checkout@v6
+      # 按需安装头像处理工具 / Install the avatar processing tool if needed
       - name: Install ImageMagick if needed
         run: |
+          # 两种命令均不可用时才安装 / Install only if both commands are missing
           if ! command -v magick && ! command -v convert; then
+            # 仅使用 Ubuntu 软件源文件 / Use only the Ubuntu package source file
             ubuntu_sources=(
               -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
               -o Dir::Etc::sourceparts=-
             )
+            # 更新软件包索引 / Refresh the package index
             sudo apt-get "${ubuntu_sources[@]}" update
+            # 无需交互即可安装 ImageMagick / Install ImageMagick noninteractively
             sudo apt-get "${ubuntu_sources[@]}" install -y imagemagick
           fi
+      # 采集最新数据并渲染卡片与主页 / Fetch current data and render cards and the home page
       - name: Render profile cards
+        # 仅向生成步骤提供以下环境变量 / Scope these variables to the rendering step
         env:
+          # 使用工作流令牌访问 GitHub API / Authenticate GitHub API requests with the workflow token
           GITHUB_TOKEN: ${{ github.token }}
+          # 从仓库密钥读取农历生日 / Read the lunar birthday from secrets
           LUNAR_BIRTHDAY: ${{ secrets.LUNAR_BIRTHDAY }}
+        # 通过统一入口执行在线生成 / Run the generator in online mode
         run: python3 generate.py
+      # 发布有变动的卡片与 GitHub Pages 页面 / Publish changed cards and the GitHub Pages site
       - name: Publish changed cards
         run: |
-          git add -- README.md README.zh-CN.md README.zh-Hant.md assets/en assets/zh assets/zh-Hant
+          # 仅暂存指定的 README、卡片与主页文件 / Stage only the listed READMEs, cards, and site files
+          git add -- README.md README.zh-CN.md README.zh-Hant.md assets/en assets/zh assets/zh-Hant docs/index.html docs/.nojekyll
+          # 暂存区没有变化时正常结束 / Exit successfully when there are no staged changes
           if git diff --cached --quiet; then exit 0; fi
+          # 设置机器人提交者名称 / Set the bot's commit name
           git config user.name 'github-actions[bot]'
+          # 使用机器人的 GitHub 匿名邮箱 / Use the bot's GitHub noreply address
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # 将本次生成的变更合并为一次提交 / Commit the generated changes together
           git commit -m "Refresh profile cards"
+          # 推送到当前分支的上游 / Push to the current branch's upstream
           git push

@@ -1,34 +1,53 @@
-# UTF-8 纯文本。文件会公开，别在这里写生日或私人邮箱。
-# 普通文本三种语言共用，翻译使用 { en = "...", zh = "...", zh-Hant = "..." }，空字符串隐藏该行。
+# 此 UTF-8 文件公开可见，请勿填写生日或私人邮箱 / Keep birthdays and private email addresses out of this public UTF-8 file.
+# 普通文本三语共用，译文按语言填写 / Use one string for all languages or { en = "...", zh = "...", zh-Hant = "..." }.
+# 资料行用 "private" 显示保密提示，用 "" 隐藏整行 / Use "private" to show a privacy notice or "" to hide a row.
+# 公开账号与终端提示符 / Public account and terminal prompt
 [account]
+# 头像与统计数据来自此 GitHub 账号 / This GitHub account supplies the avatar and statistics.
 github = "SELFEMO"
+# 提示符仅用于展示 / The prompt is for display only.
 prompt = "selfemo@orbit"
 
+# 以系统信息的形式展示个人资料 / Personal details styled as system information
 [system]
 OS = "Windows, macOS, Linux"
-# private 保密，age 显示周岁，github 显示账号年限，空字符串隐藏
+# "private" 保密，"" 隐藏运行时间 / Use "private" for a privacy notice or "" to hide uptime.
+# "age" 显示周岁，"github" 显示账号年限 / Use "age" for age in years or "github" for GitHub account age.
 Uptime = "private"
+# Host 显示公开地区 / Host shows the public location.
 Host = { en = "Macau S.A.R., China", zh = "中国澳门特别行政区", zh-Hant = "中國澳門特別行政區" }
+# Kernel 显示专业领域 / Kernel lists areas of expertise.
 Kernel = { en = "Artificial Intelligence, Data Science", zh = "人工智能、数据科学", zh-Hant = "人工智能、數據科學" }
+# 开发工具与框架分别列出 / List development tools and frameworks separately.
 IDE = "PyCharm, VS Code, Codex, Antigravity, DeepSeek Harness"
 Frameworks = "PyTorch, vLLM, ms-swift, TensorFlow, JAX"
 
+# 编程语言、计算机语言与自然语言分行展示 / Group programming, computer and human languages by row.
 [Languages]
 Programming = "Python, C"
+# 包括排版、查询、标记语言和数据格式 / Include typesetting, query and markup languages and data formats.
 Computer = "LaTeX, SQL, HTML, JSON, YAML"
+# 按页面语言显示自然语言名称 / Localize the names of spoken languages for each page.
 Real = { en = "Chinese, Cantonese, English", zh = "中文、粤语、英语", zh-Hant = "中文、粵語、英語" }
 
+# 当前关注的人工智能方向 / Current areas of interest in AI
 [Focus]
 AI = "CV, LLM, MLLM"
 
+# 按类别列出爱好，留空的类别不显示 / List hobbies by category and leave unused categories empty.
 [Hobbies]
 Software = ""
 Hardware = ""
+# 其他兴趣可按语言分别填写 / Other interests can be localized.
 Other = { en = "Badminton, music, digital technology", zh = "羽毛球、音乐、数码", zh-Hant = "羽毛球、音樂、數碼" }
 
+# 联系方式与链接按钮，首个按钮始终指向项目列表 / Contact details and links. The first button always opens Projects.
 [Contact]
-# 只有主动填写公开邮箱才会生成 mailto 按钮。保密时使用贡献日历按钮。
+# 末个按钮优先使用有效公开邮箱生成 mailto 链接 / The last button uses a mailto link for a valid public email address.
 Email = "private"
+# 无公开邮箱时优先链接公开网站，其次为 GitHub 活动 / Without public email, use the public website, then GitHub activity.
 Website = ""
+# 社交平台仅作为资料行展示 / Social appears only as a profile row.
 Social = "private"
+# 公开的 Gitee 链接在首末按钮之间单独显示 / A public Gitee link adds a button between the first and last buttons.
 Gitee = "https://gitee.com/SELFEMO/"

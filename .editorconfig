@@ -1,15 +1,21 @@
+# 从仓库根目录开始应用规则 / Stop looking for settings above the repository root
 root = true
 
+# 所有文本使用 UTF-8 和 LF / Use UTF-8 and LF for all text
 [*]
 charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+
+# 默认使用四个空格缩进 / Indent with four spaces by default
 indent_style = space
 indent_size = 4
 
+# YAML 和 TOML 使用两个空格缩进 / Indent YAML and TOML with two spaces
 [*.{yml,yaml,toml}]
 indent_size = 2
 
+# 保留 Markdown 硬换行所需的行尾空格 / Preserve trailing spaces used for Markdown hard line breaks
 [*.md]
 trim_trailing_whitespace = false

@@ -1,6 +1,9 @@
+# 文本统一使用 LF，SVG 明确按文本处理 / Use LF for text and treat SVG as text explicitly
 * text=auto eol=lf
-*.svg text eol=lf
-*.png binary
-*.jpg binary
-*.gif binary
-*.webp binary
+*.svg text
+
+# 位图保留原始字节，不继承换行规则 / Preserve raster image bytes without line ending rules
+*.gif binary !eol
+*.jpg binary !eol
+*.png binary !eol
+*.webp binary !eol
